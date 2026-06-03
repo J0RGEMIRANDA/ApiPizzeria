@@ -36,13 +36,9 @@ const getPizzasbyId = async (req, res) => {
 };
 
 const createPizza = async (req, res) => { 
-    // 1. Cambiamos req.query por req.body para leer el JSON de Postman
     const {piz_name, piz_origin} = req.body; 
     
     try {
-        // 2. Cambiamos los nombres en VALUES por los comodines $1, $2, $3
-        // (Opcional pero recomendado): Agregamos RETURNING * al final de la consulta SQL 
-        // para que la base de datos devuelva la pizza recién creada.
         const response = await db.any(
             'INSERT INTO public.pizzas(piz_name, piz_origin) VALUES ($1, $2) RETURNING *;', 
             [piz_name, piz_origin]

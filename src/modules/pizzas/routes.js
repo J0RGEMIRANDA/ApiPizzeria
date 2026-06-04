@@ -1,5 +1,5 @@
 import {Router} from 'express'; 
-import {getPizzas, getPizzasbyId, createPizza, updatePizza} from './controller.js';
+import {getPizzas, getPizzasbyId, createPizza, updatePizza, updatePizzaPatch, deletePizza} from './controller.js';
 
 const router = Router();
 
@@ -11,4 +11,6 @@ router.get('/pizzas', getPizzas);
 router.get('/pizzas/:id', getPizzasbyId);
 router.post('/pizzas', createPizza);
 router.put('/pizzas/:id', updatePizza);
+router.patch('/pizzas/:id', updatePizzaPatch);
+router.delete('/pizzas/:id', deletePizza);
 export default router;
